@@ -35,6 +35,16 @@ service is used. All sample data is synthetic.
 
 Python 3.12 is the tested version.
 
+Open a terminal in the project directory (the folder containing `app.py`)
+before running any command below. For example:
+
+```powershell
+cd "D:\ge project"
+```
+
+Running the commands from a different folder makes `.\.venv` point at the wrong
+environment, which can fail with `No module named streamlit`.
+
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
