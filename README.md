@@ -27,7 +27,7 @@ service is used. All sample data is synthetic.
 | `sample_topics.csv` | Synthetic topics (2027 sample) |
 | `sample_availability.csv` | Synthetic availability windows (2027 sample) |
 | `sample_data_2026/` | Archived 2026 sample topics and availability windows |
-| `sample_outputs/` | Runtime LLM logs, plus an explanation of the log format |
+| `sample_outputs/` | Runtime LLM logs |
 | `tests/` | Unit, scheduling, baseline, validation, LLM-mock, and app smoke tests |
 | `requirements.txt` | Python dependencies |
 
