@@ -26,7 +26,7 @@ service is used. All sample data is synthetic.
 | `prompts/llm_scheduler_prompt.txt` | LLM scheduling prompt with strict JSON schema and workload-accounting rules |
 | `sample_topics.csv` | Synthetic topics (2027 sample) |
 | `sample_availability.csv` | Synthetic availability windows (2027 sample) |
-| `sample_data_2026/` | Archived 2026 sample topics and availability windows |
+| `Sample_data_2026/` | Archived 2026 sample topics and availability windows |
 | `sample_outputs/` | Runtime LLM logs |
 | `tests/` | Unit, scheduling, baseline, validation, LLM-mock, and app smoke tests |
 | `requirements.txt` | Python dependencies |
@@ -430,8 +430,8 @@ Another historical success artifact, `fccd64a17c4042f9a3f0b7816bc0e2c7`, also
 predates strict workload accounting. It is not evidence of passing the current
 validator.
 
-Each run is written to `sample_outputs/llm_runs/<run_id>.json` and is excluded
-from version control by `.gitignore`. Historical JSON logs are not rewritten.
+Each run is written to `sample_outputs/llm_runs/<run_id>.json`. Newly generated
+logs are ignored by `.gitignore`; tracked historical JSON logs are not rewritten.
 
 The first call can exceed the 120-second default while the model loads. Warm up
 before generating:
@@ -489,6 +489,7 @@ The per-run JSON log is designed to contain these details.
   input is not trimmed to future availability, so the model may still propose slots
   that the validator must reject.
 - Mocked tests do not prove real-model performance.
-- Run logs are runtime artifacts ignored by `.gitignore` and are not committed.
-  Historical logs from 2026-11-16 predate strict workload accounting and were not
-  rewritten or revalidated; see the historical run record above.
+- Run logs are runtime artifacts; newly generated logs are ignored by `.gitignore`,
+  while some historical logs are tracked in `sample_outputs/llm_runs/`. Historical
+  logs from 2026-11-16 predate strict workload accounting and were not rewritten
+  or revalidated; see the historical run record above.
